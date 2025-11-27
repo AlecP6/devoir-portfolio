@@ -1,0 +1,106 @@
+.about {
+  padding: 4rem 0;
+  background-color: #f8f9fa;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.about-left h2,
+.about-right h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #212529;
+  border-bottom: 3px solid #0d6efd;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.about-image {
+  margin-bottom: 2rem;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  color: #495057;
+  text-align: justify;
+}
+
+/* Compétences */
+.skills {
+  margin-top: 2rem;
+}
+
+.skill {
+  margin-bottom: 2rem;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.skill-bar {
+  width: 100%;
+  height: 25px;
+  background-color: #e9ecef;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  transition: width 1.5s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  color: white;
+  font-weight: 600;
+}
+
+.skill-progress.html {
+  background-color: #dc3545;
+}
+
+.skill-progress.css {
+  background-color: #0dcaf0;
+}
+
+.skill-progress.js {
+  background-color: #ffc107;
+}
+
+.skill-progress.php {
+  background-color: #198754;
+}
+
+.skill-progress.react {
+  background-color: #0d6efd;
+}
+
+@media (max-width: 992px) {
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image img {
+    max-width: 100%;
+  }
+}

@@ -1,30 +1,36 @@
-import { NavLink } from 'react-router-dom'
-import { Navbar, Nav, Container } from 'react-bootstrap'
+import React from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import '../styles/Header.css'
 
-function Header() {
+function Header({ onLogoClick }) {
+  const location = useLocation()
+
+  const handleLogoClick = (e) => {
+    e.preventDefault()
+    if (onLogoClick) {
+      onLogoClick()
+    }
+  }
+
+  const isActive = (path) => {
+    return location.pathname === path ? 'nav-link active' : 'nav-link'
+  }
+
   return (
-    <Navbar bg="dark" variant="dark" expand="lg" sticky="top">
-      <Container>
-        <Navbar.Brand href="/">JOHN DOE</Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
-            <NavLink to="/" className="nav-link">
-              Accueil
-            </NavLink>
-            <NavLink to="/services" className="nav-link">
-              Services
-            </NavLink>
-            <NavLink to="/portfolio" className="nav-link">
-              Réalisations
-            </NavLink>
-            <NavLink to="/contact" className="nav-link">
-              Me contacter
-            </NavLink>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header className="header">
+      <div className="container">
+        <div className="header-content">
+          <a href="#" onClick={handleLogoClick} className="logo">JOHN DOE</a>
+          <nav className="nav">
+            <Link to="/" className={isActive('/')}>HOME</Link>
+            <Link to="/services" className={isActive('/services')}>SERVICES</Link>
+            <Link to="/portfolio" className={isActive('/portfolio')}>PORTFOLIO</Link>
+            <Link to="/contact" className={isActive('/contact')}>CONTACT</Link>
+            <Link to="/mentions-legales" className={isActive('/mentions-legales')}>MENTIONS LÉGALES</Link>
+          </nav>
+        </div>
+      </div>
+    </header>
   )
 }
 
